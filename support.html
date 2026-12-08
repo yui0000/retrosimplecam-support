@@ -4,13 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Support - Retro Simple cam</title>
+  <script>
+    // 端末の言語が日本語以外なら、その言語のページへ移る(言語の切り替えから来た時は ?lang= が付くので移らない)
+    (function () {
+      if (/[?&]lang=/.test(location.search)) return;
+      var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      if (lang === "" || /^ja(-|$)/.test(lang)) return;
+      var suffix = /^ko(-|$)/.test(lang) ? "-ko" : /^zh(-|$)/.test(lang) ? "-zh-Hant" : "-en";
+      location.replace("support" + suffix + ".html");
+    })();
+  </script>
   <style>
     body { font-family: -apple-system, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 24px; color: #333; line-height: 1.7; }
     h1 { font-size: 24px; }
     h2 { font-size: 18px; margin-top: 32px; }
+    .lang { font-size: 14px; }
+    .lang a, .lang span { margin-right: 12px; }
   </style>
 </head>
 <body>
+  <nav class="lang"><span>日本語</span><a href="support-en.html">English</a><a href="support-ko.html">한국어</a><a href="support-zh-Hant.html">繁體中文</a></nav>
   <h1>Retro Simple cam サポート</h1>
 
   <h2>よくある質問</h2>
@@ -32,6 +45,9 @@
 
   <p><strong>Q. 購入したのにアンロックされない</strong><br>
   設定画面の「購入内容を復元」をタップしてください。同じ Apple ID でサインインしていれば復元できます。</p>
+
+  <p><strong>Q. 配られたコードを使いたい</strong><br>
+  設定画面の「プラン」、またはお試し期間の終了後に表示される画面で「コードを使う」をタップし、コードを入力してください。コードを使うと、購入した時と同じく、すべての機能をずっとご利用いただけます。購入済みの時、設定画面には「コードを使う」は表示されません。</p>
 
   <p><strong>Q. お試し期間が終了して撮影できなくなった</strong><br>
   インストールから7日間はすべての機能を無料でお試しいただけます。設定画面の「プラン」から買い切り価格でご購入いただくと、以降も撮影を続けられます。お試し期間の終了後も、ライブラリの写真の閲覧と再保存はご利用いただけます。</p>
